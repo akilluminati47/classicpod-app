@@ -1,0 +1,210 @@
+/* Flat Frutiger Aero, as uAndroid Webcam's and uDream's pages: sky, water, a leaf of green, Segoe UI, the name in the
+   pixel font (fonts.css). The tiles come from the Windhawk mods page. No outside requests. */
+:root {
+  --sky-high: #bfe3ff;
+  --sky: #dcf0ff;
+  --water: #136fcc;
+  --deep: #0b4a82;
+  --ink: #1b3549;
+  --mist: #52708a;
+  --leaf: #3ddc84;
+  --leaf-ink: #053d22;
+  --line: #d6e8f7;
+  --gutter: clamp(1rem, 4vw, 3rem);
+  /* one knob for every size: 16 px on a phone, 21 px on a large monitor, never beyond */
+  font-size: clamp(16px, 0.35vw + 14px, 21px);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { background: #fff; }
+body {
+  margin: 0;
+  min-width: 0;
+  background: #fff;
+  color: var(--ink);
+  font: 400 1rem/1.55 "Segoe UI", Frutiger, "Frutiger Linotype", "Myriad Pro", "Helvetica Neue", Roboto, system-ui, sans-serif;
+  overflow-wrap: break-word;
+}
+img, svg { max-width: 100%; height: auto; }
+img { -webkit-user-drag: none; }
+a { color: var(--water); text-underline-offset: 0.18em; }
+button { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--water); outline-offset: 3px; border-radius: 4px; }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: 1rem; top: 1rem; z-index: 9; background: #fff; padding: 0.5rem 1rem; }
+.wrap {
+  width: min(100% - 2 * var(--gutter), 66rem);
+  margin-inline: auto;
+  padding-inline: env(safe-area-inset-left, 0) env(safe-area-inset-right, 0);
+}
+
+/* ---------- hero: sky, three players at true scale on a white horizon */
+.hero {
+  position: relative;
+  overflow: hidden;
+  overflow: clip visible; /* the shadows may reach below it */
+  background: linear-gradient(180deg, var(--sky-high), var(--sky) 60%, #eef8ff);
+  padding-top: calc(clamp(1.25rem, 3.5vw, 2.75rem) + env(safe-area-inset-top, 0px));
+}
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: auto -15% -1px -15%;
+  height: clamp(2.5rem, 7vw, 6.5rem);
+  background: #fff;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+}
+.hero-in { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: end; gap: clamp(1rem, 4vw, 4rem); }
+.pitch { position: relative; z-index: 2; padding-bottom: clamp(5rem, 12vw, 9.5rem); }
+.brand {
+  display: flex; align-items: center; gap: 14px;
+  margin: 0 0 clamp(1.5rem, 5vw, 3.5rem);
+  font: 400 32px/1 "Pixel", Consolas, monospace;
+  color: var(--deep);
+  -webkit-font-smoothing: none;
+}
+.brand img { width: 56px; height: 56px; flex: none; }
+@media (max-width: 30rem) { .brand { font-size: 24px; gap: 10px; } .brand img { width: 44px; height: 44px; } }
+@media (min-width: 100rem) { .brand { font-size: 40px; gap: 16px; } .brand img { width: 68px; height: 68px; } }
+.lead {
+  margin: 0;
+  max-width: 12em;
+  font-weight: 300;
+  font-size: clamp(2.1rem, 1.1rem + 3.4vw, 3.8rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--deep);
+  text-wrap: balance;
+}
+.tag { margin: 1.1rem 0 0; max-width: 26em; font-size: 1.2rem; line-height: 1.4; }
+.get { margin-top: 2rem; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.7rem;
+  min-height: 3.9rem; padding: 0.8rem 2.2rem 0.8rem 1.8rem;
+  border-radius: 999px;
+  background: var(--water); color: #fff;
+  font-weight: 600; font-size: 1.22rem; line-height: 1.2; text-decoration: none;
+}
+.btn svg { width: 1.3em; height: 1.3em; flex: none; }
+@media (hover: hover) { .btn:hover { background: var(--deep); } }
+.needs { margin: 1rem 0 0; font-size: 1.02rem; color: var(--mist); }
+
+.stand { --mm: 0.78%; position: relative; z-index: 1; display: flex; align-items: flex-end; justify-content: center; margin-bottom: clamp(2.4rem, 4.4vw, 4rem); }
+.pod {
+  display: grid; flex: none; width: calc(var(--w) * var(--mm)); margin: 0; padding: 0; border: 0; background: none;
+  transform-origin: 50% 100%; filter: drop-shadow(0 0.9rem 0.8rem rgb(11 74 130 / 0.26));
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; user-select: none;
+}
+/* the Shuffle stands in front of the other two, which are 5 mm apart, and a little lower */
+.pod:nth-child(2) {
+  z-index: 1; margin: 0 calc(-13.3 * var(--mm)) calc(-9 * var(--mm));
+  filter: drop-shadow(0 0 0.35rem rgb(6 30 56 / 0.35)) drop-shadow(0 0.9rem 0.8rem rgb(11 74 130 / 0.3));
+}
+.js .pod { cursor: pointer; }
+.pod img { grid-area: 1 / 1; display: block; width: 100%; height: auto; }
+.pod:focus-visible { outline-offset: 6px; border-radius: 0.6rem; }
+
+/* ---------- content */
+section { padding-top: clamp(2.75rem, 6vw, 5rem); }
+h2 {
+  margin: 0 0 1.3rem;
+  font-weight: 300;
+  font-size: clamp(1.7rem, 1.25rem + 1.5vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--deep);
+}
+h3 { margin: 0; font-weight: 600; font-size: 1.12rem; line-height: 1.3; color: var(--deep); }
+.card { min-width: 0; border: 1px solid var(--line); border-radius: 1.25rem; background: #fff; }
+
+/* players */
+.head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.8rem 1.5rem; margin-bottom: 1.3rem; }
+.head h2 { margin: 0; }
+.views { display: flex; padding: 0.25rem; border-radius: 999px; background: #e4f2fe; }
+.views button { min-height: 2.5rem; padding: 0.3rem 1.1rem; border: 0; border-radius: 999px; background: none; color: var(--deep); font-weight: 600; font-size: 0.95rem; cursor: pointer; }
+.views button[aria-pressed="true"] { background: #fff; color: var(--water); box-shadow: 0 1px 4px rgb(11 74 130 / 0.2); }
+html:not(.js) .views { visibility: hidden; }
+.what { container-type: inline-size; }
+.players { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.8rem; }
+.player { display: flex; flex-direction: column; overflow: hidden; }
+.stage {
+  display: grid; place-items: center;
+  width: 100%; height: 13.5rem; padding: 1rem;
+  border: 0; border-radius: 0; cursor: pointer;
+  background: linear-gradient(180deg, hsl(var(--h) 85% 88%), hsl(var(--h) 80% 96%));
+}
+.stage:focus-visible { outline-offset: -4px; border-radius: 1.25rem 1.25rem 0 0; }
+.stage img { display: block; width: auto; height: auto; max-height: 11.5rem; filter: drop-shadow(0 0.5rem 0.45rem rgb(20 50 80 / 0.24)); }
+.player-in { display: flex; flex-direction: column; flex: 1; gap: 0.35rem; padding: 0.9rem 1rem 0.8rem; }
+.player-head { display: flex; align-items: baseline; justify-content: space-between; gap: 0.6rem; }
+.player-head span { font-size: 0.9rem; color: var(--mist); }
+.card-desc { margin: 0; font-size: 0.95rem; line-height: 1.45; }
+.dots { display: flex; flex-wrap: wrap; margin: auto 0 0 -0.35rem; padding-top: 0.35rem; }
+.dot { width: 1.75rem; height: 1.75rem; padding: 0.35rem; border: 0; border-radius: 50%; background: none; cursor: pointer; }
+.dot::before { content: ""; display: block; width: 100%; height: 100%; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(27 53 73 / 0.28); }
+.dot[aria-pressed="true"]::before { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--water); }
+.dot:focus-visible { border-radius: 50%; outline-offset: 0; }
+.finish { display: none; }
+/* best for last: the Shuffle closes the last row, whatever is left of it */
+.player.last { grid-column: span 2; }
+/* and stays in scale with the Nano 6, which fills a tile: 31.6 to 40.9 mm */
+.player.last .stage img { width: calc(((100cqi - 0.8rem) / 2 - 2rem) * 0.77); }
+@container (min-width: 40rem) { .players { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; } .player.last { grid-column: auto; } .player.last .stage img { width: 77%; } }
+@container (min-width: 56rem) {
+  .players { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .player.last { grid-column: span 2; }
+  .player.last .stage img { width: calc(((100cqi - 3rem) / 4 - 2rem) * 0.77); }
+  .stage { height: 17rem; }
+  .stage img { max-height: 14.8rem; }
+}
+
+/* blurbs */
+.blurbs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr)); gap: 1rem; }
+.feat { padding: 1.15rem 1.2rem 1.2rem; }
+.card-top { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.6rem; }
+.tile {
+  display: grid; place-items: center; flex: none;
+  width: 2.8rem; height: 2.8rem; border-radius: 0.85rem;
+  color: hsl(var(--h) 75% 32%);
+  background: linear-gradient(180deg, hsl(var(--h) 90% 93%), hsl(var(--h) 80% 82%));
+  box-shadow: inset 0 1px 0 #fff;
+}
+.tile svg { width: 1.6rem; height: 1.6rem; }
+
+/* set up and controls */
+.pair { display: grid; gap: 2.5rem clamp(2rem, 6vw, 5rem); }
+@media (min-width: 56rem) { .pair { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.steps { list-style: none; margin: 0; padding: 0; counter-reset: step; }
+.steps li { counter-increment: step; position: relative; min-height: 2.25rem; padding: 0.2rem 0 1.35rem 3.25rem; }
+.steps li::before {
+  content: counter(step);
+  position: absolute; left: 0; top: 0;
+  display: grid; place-items: center;
+  width: 2.25rem; height: 2.25rem; border-radius: 50%;
+  background: var(--water); color: #fff; font-weight: 600;
+}
+.steps li:not(:last-child)::after { content: ""; position: absolute; left: calc(1.125rem - 1px); top: 2.5rem; bottom: 0.25rem; width: 2px; border-radius: 2px; background: var(--line); }
+.steps li:last-child { padding-bottom: 0; }
+.steps li:last-child::before { background: var(--leaf); color: var(--leaf-ink); }
+.keys { margin: 0; }
+.keys div { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 1rem; padding: 0.75rem 0; border-top: 1px solid var(--line); }
+.keys div:last-child { border-bottom: 1px solid var(--line); }
+dt { font-weight: 600; color: var(--deep); }
+dd { margin: 0; }
+
+footer { margin-top: clamp(3rem, 8vw, 6rem); padding: 1.75rem 0 calc(1.75rem + env(safe-area-inset-bottom, 0px)); background: #eef8ff; color: var(--mist); font-size: 0.85rem; }
+footer p { margin: 0; max-width: 60em; }
+footer p + p { margin-top: 0.8rem; }
+footer .big { color: var(--ink); font-size: 1rem; }
+footer code { font: 0.95em Consolas, monospace; overflow-wrap: anywhere; }
+
+.lost { min-height: 60vh; padding-top: clamp(2rem, 8vw, 6rem); }
+
+@media (max-width: 56rem) {
+  .hero-in { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .pitch { padding-bottom: 0; }
+  .stand { --mm: 0.88%; width: min(100%, 25rem); justify-self: center; margin: 2rem 0 3.2rem; }
+}
+@media (forced-colors: active) { .btn { border: 1px solid ButtonText; } .steps li::before { border: 1px solid CanvasText; } }
+@media print { .hero { background: none; } .stand, .hero::after { display: none; } .pitch { padding-bottom: 1rem; } }

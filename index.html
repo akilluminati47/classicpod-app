@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>uPod: a click wheel music player for Android</title>
+<meta name="description" content="Free offline music and video player for Android with a click wheel and 15 player generations. No internet permission.">
+<link rel="canonical" href="https://akilluminati47.github.io/upod/">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#bfe3ff">
+<link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+<link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="uPod for Android">
+<meta property="og:title" content="uPod: a click wheel music player for Android">
+<meta property="og:description" content="Free offline music and video player for Android with a click wheel and 15 player generations. No internet permission.">
+<meta property="og:url" content="https://akilluminati47.github.io/upod/">
+<meta property="og:image" content="https://akilluminati47.github.io/upod/og.gif?v=aaa5f97b">
+<meta property="og:image:type" content="image/gif">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three players from different generations browse their music, then all play the same song together.">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://akilluminati47.github.io/upod/og.gif?v=aaa5f97b">
+<meta name="twitter:image:alt" content="Three players from different generations browse their music, then all play the same song together.">
+<script id="discord:component-embed" type="application/json">{"component":{"type":17,"accent_color":16763653,"components":[{"type":10,"content":"# [uPod](https://akilluminati47.github.io/upod/)"},{"type":10,"content":"Your music, back on the click wheel. Free for Android."},{"type":12,"items":[{"media":{"url":"https://akilluminati47.github.io/upod/og.gif?v=aaa5f97b"},"description":"Three players from different generations browse their music, then all play the same song together."}]},{"type":10,"content":"# 15 player generations"},{"type":10,"content":"- **15 generations, 68 colors.** From the 2001 original to the Shuffle.\n- **Click wheel.** Spin through songs, artists, albums and genres.\n- **Plays your own files.** Music and videos from the folders you pick.\n- **Offline.** No account, no ads, no internet permission.\n- **Free and open source.** One small APK."},{"type":1,"components":[{"type":2,"style":5,"label":"Download APK","url":"https://github.com/akilluminati47/upod/releases/latest/download/uPod.apk"},{"type":2,"style":5,"label":"See all 15","url":"https://akilluminati47.github.io/upod/"},{"type":2,"style":5,"label":"Source","url":"https://github.com/akilluminati47/upod"},{"type":2,"style":5,"label":"Links","url":"https://links.akilluminati47.pages.dev"}]},{"type":10,"content":"Unofficial: not made by or affiliated with Apple."}]}}</script>
+<link rel="stylesheet" href="fonts.css?v=a4702200"><link rel="stylesheet" href="style.css?v=a4702200">
+<link rel="preload" as="image" href="shots/hero-classic-0.webp?v=a4702200">
+<script src="site.js?v=a4702200" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <div class="pitch">
+      <h1 class="brand" aria-label="uPod"><img src="icon-192.png" alt="" width="192" height="192">uPOD</h1>
+      <p class="lead">Your music, back on the click wheel.</p>
+      <p class="tag">An offline music and video player that dresses up as 15 generations of iPod, from the 2001 original to the last Nano. The Shuffle comes last.</p>
+      <div class="get"><a class="btn" href="https://github.com/akilluminati47/upod/releases/latest/download/uPod.apk"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5v11.5m0 0-4.6-4.6M12 15l4.6-4.6M4.5 20h15" stroke="currentColor" stroke-width="2.3" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>Download for Android</a></div>
+      <p class="needs">Android 6.0 or newer. 3.2 MB.</p>
+    </div>
+    <div class="stand"><button type="button" class="pod" style="--w:61.8;--wheel:71.7%" data-src="shots/hero-classic-{}.webp?v=a4702200" data-alt="{} Classic with a cover in Now Playing" data-colors="Silver,Black" data-at="0"><img src="shots/hero-classic-0.webp?v=a4702200" alt="Silver Classic with a cover in Now Playing" width="460" height="771"></button><button type="button" class="pod" style="--w:31.6;--wheel:50.6%" data-src="shots/shuffle-{}-now.webp?v=a4702200" data-alt="{} Shuffle" data-colors="Blue,Silver,Green,Orange,Pink,Purple,Yellow,Slate,Red" data-at="0"><img src="shots/shuffle-0-now.webp?v=a4702200" alt="Blue Shuffle" width="420" height="386"></button><button type="button" class="pod" style="--w:38.7;--wheel:74.8%" data-src="shots/hero-nano4-{}.webp?v=a4702200" data-alt="{} Nano 4 showing the main menu" data-colors="Silver,Black,Purple,Blue,Green,Yellow,Orange,Pink,Red" data-at="6"><img src="shots/hero-nano4-6.webp?v=a4702200" alt="Orange Nano 4 showing the main menu" width="280" height="644"></button></div>
+  </div>
+</header>
+
+<main class="wrap" id="main">
+  <section class="what">
+    <div class="head"><h2>Pick your player</h2><div class="views" role="group" aria-label="Screen"><button type="button" data-set-view="now" aria-pressed="true">Now Playing</button><button type="button" data-set-view="menu" aria-pressed="false">Menu</button></div></div>
+    <div class="players">
+      <article class="card player" style="--h:95" data-id="1g" data-name="Original" data-kind="mono" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="1g original 2001 black and white a turning wheel inside a ring of buttons, and a gray-green screen with pixel lettering. white">
+        <button type="button" class="stage"><img src="shots/1g-0-now.webp?v=a4702200" alt="Original in white, Now Playing" width="359" height="608"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Original</h3><span class="ver">2001</span></div>
+          <p class="card-desc">A turning wheel inside a ring of buttons, and a gray-green screen with pixel lettering.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Original colors"><button type="button" class="dot" style="--c:#F3F3F0" aria-label="White" aria-pressed="true"></button></div><span class="finish">White</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:212" data-id="3g" data-name="3rd Gen" data-kind="mono" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="3g 3rd gen 2003 black and white four glowing red buttons in a row above the wheel. white">
+        <button type="button" class="stage"><img src="shots/3g-0-now.webp?v=a4702200" alt="3rd Gen in white, Now Playing" width="359" height="608"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>3rd Gen</h3><span class="ver">2003</span></div>
+          <p class="card-desc">Four glowing red buttons in a row above the wheel.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="3rd Gen colors"><button type="button" class="dot" style="--c:#F2F2F1" aria-label="White" aria-pressed="true"></button></div><span class="finish">White</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:200" data-id="mini" data-name="Mini" data-kind="mono" data-view="now" data-finish="1" data-v="?v=a4702200" data-search="mini mini 2004 black and white curved metal in five colors, with the buttons moved into the wheel. silver blue pink green gold">
+        <button type="button" class="stage"><img src="shots/mini-1-now.webp?v=a4702200" alt="Mini in blue, Now Playing" width="338" height="608"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Mini</h3><span class="ver">2004</span></div>
+          <p class="card-desc">Curved metal in five colors, with the buttons moved into the wheel.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Mini colors"><button type="button" class="dot" style="--c:#C3C6CA" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#6FA9C8" aria-label="Blue" aria-pressed="true"></button><button type="button" class="dot" style="--c:#D79AB4" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#A9C46C" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#CDB980" aria-label="Gold" aria-pressed="false"></button></div><span class="finish">Blue</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:255" data-id="4g" data-name="4th Gen" data-kind="mono" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="4g 4th gen 2004 black and white the click wheel on the full-size player, still in black and white. white">
+        <button type="button" class="stage"><img src="shots/4g-0-now.webp?v=a4702200" alt="4th Gen in white, Now Playing" width="357" height="608"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>4th Gen</h3><span class="ver">2004</span></div>
+          <p class="card-desc">The click wheel on the full-size player, still in black and white.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="4th Gen colors"><button type="button" class="dot" style="--c:#F4F4F3" aria-label="White" aria-pressed="true"></button></div><span class="finish">White</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:215" data-id="photo" data-name="Photo" data-kind="color" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="photo photo 2004 color the same shape with a color screen and album covers. white">
+        <button type="button" class="stage"><img src="shots/photo-0-now.webp?v=a4702200" alt="Photo in white, Now Playing" width="357" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Photo</h3><span class="ver">2004</span></div>
+          <p class="card-desc">The same shape with a color screen and album covers.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Photo colors"><button type="button" class="dot" style="--c:#F4F4F3" aria-label="White" aria-pressed="true"></button></div><span class="finish">White</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:225" data-id="nano1" data-name="Nano 1" data-kind="color" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="nano1 nano 1 2005 color slim and glossy, in black or white. black white">
+        <button type="button" class="stage"><img src="shots/nano1-0-now.webp?v=a4702200" alt="Nano 1 in black, Now Playing" width="270" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 1</h3><span class="ver">2005</span></div>
+          <p class="card-desc">Slim and glossy, in black or white.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 1 colors"><button type="button" class="dot" style="--c:#151517" aria-label="Black" aria-pressed="true"></button><button type="button" class="dot" style="--c:#F4F4F3" aria-label="White" aria-pressed="false"></button></div><span class="finish">Black</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:205" data-id="video" data-name="Video" data-kind="color" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="video video 2005 color a bigger, wider screen for covers and videos. white black">
+        <button type="button" class="stage"><img src="shots/video-0-now.webp?v=a4702200" alt="Video in white, Now Playing" width="363" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Video</h3><span class="ver">2005</span></div>
+          <p class="card-desc">A bigger, wider screen for covers and videos.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Video colors"><button type="button" class="dot" style="--c:#F4F4F3" aria-label="White" aria-pressed="true"></button><button type="button" class="dot" style="--c:#141416" aria-label="Black" aria-pressed="false"></button></div><span class="finish">White</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:330" data-id="nano2" data-name="Nano 2" data-kind="color" data-view="now" data-finish="3" data-v="?v=a4702200" data-search="nano2 nano 2 2006 color rounded metal in six colors. silver blue green pink black red">
+        <button type="button" class="stage"><img src="shots/nano2-3-now.webp?v=a4702200" alt="Nano 2 in pink, Now Playing" width="270" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 2</h3><span class="ver">2006</span></div>
+          <p class="card-desc">Rounded metal in six colors.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 2 colors"><button type="button" class="dot" style="--c:#C6C9CD" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#3F9CCB" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" style="--c:#7DB843" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#E0609A" aria-label="Pink" aria-pressed="true"></button><button type="button" class="dot" style="--c:#1E1E20" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" style="--c:#C5202F" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Pink</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:215" data-id="classic" data-name="Classic" data-kind="cover" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="classic classic 2007 cover art menus share the screen with your album covers. silver black">
+        <button type="button" class="stage"><img src="shots/classic-0-now.webp?v=a4702200" alt="Classic in silver, Now Playing" width="363" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Classic</h3><span class="ver">2007</span></div>
+          <p class="card-desc">Menus share the screen with your album covers.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Classic colors"><button type="button" class="dot" style="--c:#C4C7CB" aria-label="Silver" aria-pressed="true"></button><button type="button" class="dot" style="--c:#3C3D40" aria-label="Black" aria-pressed="false"></button></div><span class="finish">Silver</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:190" data-id="nano3" data-name="Nano 3" data-kind="cover" data-view="now" data-finish="1" data-v="?v=a4702200" data-search="nano3 nano 3 2007 cover art short and wide, with the same split menus. silver blue green black red">
+        <button type="button" class="stage"><img src="shots/nano3-1-now.webp?v=a4702200" alt="Nano 3 in blue, Now Playing" width="420" height="561" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 3</h3><span class="ver">2007</span></div>
+          <p class="card-desc">Short and wide, with the same split menus.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 3 colors"><button type="button" class="dot" style="--c:#C6C9CD" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#8FC3D3" aria-label="Blue" aria-pressed="true"></button><button type="button" class="dot" style="--c:#A9D3AE" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#2B2B2E" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" style="--c:#B01F30" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Blue</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:25" data-id="nano4" data-name="Nano 4" data-kind="cover" data-view="now" data-finish="6" data-v="?v=a4702200" data-search="nano4 nano 4 2008 cover art a tall screen with covers along the bottom, in nine colors. silver black purple blue green yellow orange pink red">
+        <button type="button" class="stage"><img src="shots/nano4-6-now.webp?v=a4702200" alt="Nano 4 in orange, Now Playing" width="264" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 4</h3><span class="ver">2008</span></div>
+          <p class="card-desc">A tall screen with covers along the bottom, in nine colors.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 4 colors"><button type="button" class="dot" style="--c:#C6C9CD" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#2F3033" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" style="--c:#6F4AA3" aria-label="Purple" aria-pressed="false"></button><button type="button" class="dot" style="--c:#1E86C8" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" style="--c:#86BE2C" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#F0CC1E" aria-label="Yellow" aria-pressed="false"></button><button type="button" class="dot" style="--c:#EE7A22" aria-label="Orange" aria-pressed="true"></button><button type="button" class="dot" style="--c:#E0458C" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#BE1E2D" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Orange</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:265" data-id="nano5" data-name="Nano 5" data-kind="cover" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="nano5 nano 5 2009 cover art taller again, with a polished finish. purple silver black blue green yellow orange pink red">
+        <button type="button" class="stage"><img src="shots/nano5-0-now.webp?v=a4702200" alt="Nano 5 in purple, Now Playing" width="258" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 5</h3><span class="ver">2009</span></div>
+          <p class="card-desc">Taller again, with a polished finish.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 5 colors"><button type="button" class="dot" style="--c:#5B2FA8" aria-label="Purple" aria-pressed="true"></button><button type="button" class="dot" style="--c:#C9CCD0" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#232326" aria-label="Black" aria-pressed="false"></button><button type="button" class="dot" style="--c:#0F73C4" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" style="--c:#3FA535" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#F2C70F" aria-label="Yellow" aria-pressed="false"></button><button type="button" class="dot" style="--c:#F07A12" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" style="--c:#E8488F" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#B5121F" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Purple</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:205" data-id="nano6" data-name="Nano 6" data-kind="touch" data-view="now" data-finish="2" data-v="?v=a4702200" data-search="nano6 nano 6 2010 touch no wheel at all: a small square touch screen you swipe. silver graphite blue green orange pink red">
+        <button type="button" class="stage"><img src="shots/nano6-2-now.webp?v=a4702200" alt="Nano 6 in blue, Now Playing" width="420" height="385" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 6</h3><span class="ver">2010</span></div>
+          <p class="card-desc">No wheel at all: a small square touch screen you swipe.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 6 colors"><button type="button" class="dot" style="--c:#CDD0D4" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#55575B" aria-label="Graphite" aria-pressed="false"></button><button type="button" class="dot" style="--c:#3E8FC4" aria-label="Blue" aria-pressed="true"></button><button type="button" class="dot" style="--c:#86B94A" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#E58A3C" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" style="--c:#E0689C" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#C32333" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Blue</span></div>
+        </div>
+      </article>
+      <article class="card player" style="--h:48" data-id="nano7" data-name="Nano 7" data-kind="touch" data-view="now" data-finish="4" data-v="?v=a4702200" data-search="nano7 nano 7 2012 touch a tall touch screen with round icons and a home button. silver slate blue green yellow pink purple red">
+        <button type="button" class="stage"><img src="shots/nano7-4-now.webp?v=a4702200" alt="Nano 7 in yellow, Now Playing" width="316" height="608" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Nano 7</h3><span class="ver">2012</span></div>
+          <p class="card-desc">A tall touch screen with round icons and a home button.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Nano 7 colors"><button type="button" class="dot" style="--c:#D0D3D7" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#4A4C51" aria-label="Slate" aria-pressed="false"></button><button type="button" class="dot" style="--c:#3FA2D6" aria-label="Blue" aria-pressed="false"></button><button type="button" class="dot" style="--c:#8CC63E" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#F2D33C" aria-label="Yellow" aria-pressed="true"></button><button type="button" class="dot" style="--c:#EE6C8C" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#8A6BB5" aria-label="Purple" aria-pressed="false"></button><button type="button" class="dot" style="--c:#D0243A" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Yellow</span></div>
+        </div>
+      </article>
+      <article class="card player last" style="--h:205" data-id="shuffle" data-name="Shuffle" data-single data-kind="none" data-view="now" data-finish="0" data-v="?v=a4702200" data-search="shuffle shuffle 2010 no screen no screen, no menus. play, skip, volume, and that&#x27;s it. blue silver green orange pink purple yellow slate red">
+        <button type="button" class="stage"><img src="shots/shuffle-0-now.webp?v=a4702200" alt="Shuffle in blue" width="420" height="386" loading="lazy" decoding="async"></button>
+        <div class="player-in">
+          <div class="player-head"><h3>Shuffle</h3><span class="ver">2010</span></div>
+          <p class="card-desc">No screen, no menus. Play, skip, volume, and that&#x27;s it.</p>
+          <div class="card-foot"><div class="dots" role="group" aria-label="Shuffle colors"><button type="button" class="dot" style="--c:#4A86C4" aria-label="Blue" aria-pressed="true"></button><button type="button" class="dot" style="--c:#ABACB1" aria-label="Silver" aria-pressed="false"></button><button type="button" class="dot" style="--c:#86A83C" aria-label="Green" aria-pressed="false"></button><button type="button" class="dot" style="--c:#D58B1F" aria-label="Orange" aria-pressed="false"></button><button type="button" class="dot" style="--c:#D85089" aria-label="Pink" aria-pressed="false"></button><button type="button" class="dot" style="--c:#BE82B9" aria-label="Purple" aria-pressed="false"></button><button type="button" class="dot" style="--c:#CFCD44" aria-label="Yellow" aria-pressed="false"></button><button type="button" class="dot" style="--c:#343C47" aria-label="Slate" aria-pressed="false"></button><button type="button" class="dot" style="--c:#C02835" aria-label="Red" aria-pressed="false"></button></div><span class="finish">Blue</span></div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section>
+    <h2>What it does</h2>
+    <div class="blurbs">
+      <article class="card feat" style="--h:205">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.8h.01M18.200 12h.01M12 18.200h.01M5.800 12h.01"/></svg></span><h3>Spin to find it</h3></div>
+        <p class="card-desc">Turn the wheel with your thumb. Keep spinning in a long list and it jumps from letter to letter. Tested with 6,000 songs.</p>
+      </article>
+      <article class="card feat" style="--h:160">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4l16 16"/><path d="M8.600 15.200a5 5 0 0 1 6.800 0M5.600 12a9 9 0 0 1 4-2.300M14.500 9.600A9 9 0 0 1 18.400 12M2.800 8.800a13 13 0 0 1 3.600-2.300M10.500 5.300a13 13 0 0 1 10.700 3.500"/><path d="M12 18.800h.01"/></svg></span><h3>Works offline</h3></div>
+        <p class="card-desc">It plays the music and video folders you pick. There&#x27;s no account, and it has no internet permission.</p>
+      </article>
+      <article class="card feat" style="--h:265">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/></svg></span><h3>Search</h3></div>
+        <p class="card-desc">Find songs by title, artist or album. Capitals and accents don&#x27;t matter.</p>
+      </article>
+      <article class="card feat" style="--h:220">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="10.5" width="14" height="9.5" rx="2"/><path d="M8 10.500V8a4 4 0 0 1 8 0v2.500"/><path d="M12 14.500v2"/></svg></span><h3>On the lock screen</h3></div>
+        <p class="card-desc">The song, artist and cover show there with the controls, and the music plays on with the screen off.</p>
+      </article>
+      <article class="card feat" style="--h:25">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.500h11M4 11.500h11M4 16.500h6"/><circle cx="15.500" cy="17.500" r="2.300"/><path d="M17.800 17.500V9.500l2.700 1.200"/></svg></span><h3>Playlists and repeat</h3></div>
+        <p class="card-desc">Make playlists on the player itself. Shuffle, or repeat all, one or nothing.</p>
+      </article>
+      <article class="card feat" style="--h:330">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="5.500" width="17" height="13" rx="2"/><path d="M10.500 9.500v5l4-2.500z"/></svg></span><h3>Videos too</h3></div>
+        <p class="card-desc">Watch on the player&#x27;s little screen or full screen, upright or sideways.</p>
+      </article>
+      <article class="card feat" style="--h:190">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.500" y="6" width="17" height="12" rx="2.500"/><path d="M3.500 13.500h17M7 16h.01M10 16h.01"/></svg></span><h3>Classic Limits</h3></div>
+        <p class="card-desc">Give each player a size it was really sold in, like 4 GB for a Nano 2 or 160 GB for a Classic. Or leave it unlimited.</p>
+      </article>
+      <article class="card feat" style="--h:45">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.500 7V5.500A1.500 1.500 0 0 1 9 4h3l1.700 2H19a1.500 1.500 0 0 1 1.500 1.500v6A1.500 1.500 0 0 1 19 15h-1.500"/><path d="M3.500 10.500A1.500 1.500 0 0 1 5 9h3l1.700 2H15a1.500 1.500 0 0 1 1.500 1.500v6A1.500 1.500 0 0 1 15 20H5a1.500 1.500 0 0 1-1.500-1.500z"/></svg></span><h3>Individual Storage</h3></div>
+        <p class="card-desc">Every generation and color can have its own music and playlists, in real folders on your phone. Off again, it&#x27;s all one library.</p>
+      </article>
+      <article class="card feat" style="--h:285">
+        <div class="card-top"><span class="tile"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8.500h15M15.500 5l3.500 3.500-3.500 3.500M20 15.500H5M8.500 12L5 15.500 8.500 19"/></svg></span><h3>Transfer Music</h3></div>
+        <p class="card-desc">Copy or move songs from one player to another. Every copy is compared with the original, and nothing is overwritten.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="pair">
+    <div>
+      <h2>Set up</h2>
+      <ol class="steps">
+        <li>Open this page on your phone. Download.</li>
+        <li>Open the file. Android asks once: allow it.</li>
+        <li>Pick your music folder.</li>
+        <li>Settings &gt; Style. Pick your player.</li>
+      </ol>
+    </div>
+    <div>
+      <h2>Controls</h2>
+      <dl class="keys"><div><dt>Turn</dt><dd>Scroll a list, or wind through the song.</dd></div><div><dt>Middle</dt><dd>Pick what&#x27;s selected.</dd></div><div><dt>Menu</dt><dd>Go back.</dd></div><div><dt>Skip</dt><dd>Last song, next song.</dd></div><div><dt>Shuffle</dt><dd>Plus and minus are the volume. Settings is right below it.</dd></div></dl>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="big">Version 1.4.1, Dec 23, 2026. <a href="https://github.com/akilluminati47/upod">Source on GitHub</a>. <a href="https://github.com/akilluminati47/upod/releases/latest">What's new</a>.</p>
+    <p>Made by <a href="https://links.akilluminati47.pages.dev">AK &amp; Co.</a>, forked from <a href="https://github.com/MortalStin/classicpod-app">MortalStin/classicpod-app</a>.
+      Unofficial: not made by or affiliated with Apple. iPod is a trademark of Apple Inc.</p>
+    <p>SHA-256 <code>b297212ae6a7ffc885b3eb96e66da0105c059b599f7ecca47d72a87ec2dcfd62</code></p>
+  </div>
+</footer>
+</body>
+</html>
