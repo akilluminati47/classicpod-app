@@ -1,5 +1,6 @@
 package com.akilluminati47.upod;
 
+import android.app.ActivityManager;
 import android.app.AlertDialog;
 import android.content.BroadcastReceiver;
 import android.content.ComponentName;
@@ -1430,6 +1431,8 @@ public final class MainActivity extends AppCompatActivity implements MediaPlayer
         super.onCreate(savedInstanceState);
         Crash.install(this);
         VidScan.start(this);
+        // Recent apps puts this color behind the icon; the theme's own is purple.
+        setTaskDescription(new ActivityManager.TaskDescription(getString(R.string.app_name), null, 0xFFFFFFFF));
         setContentView(R.layout.activity_main);
         // The new layout starts with the default artwork, so the saved theme has to be put back.
         Pat.applied = -1;

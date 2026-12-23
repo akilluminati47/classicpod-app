@@ -2,15 +2,14 @@
 
     python tools/icon/make_icon.py
 
-Writes the launcher icons into app/src/main/res and the plain pictures (player.svg, icon.svg, player.png, icon-512.png)
-next to this file. Needs Pillow, and Chrome or Edge to turn the SVG into pixels.
+Writes the launcher icons into app/src/main/res, and icon.svg and icon-512.png next to this file. Needs Pillow, and Chrome or Edge to turn the SVG into pixels.
 """
 
 import subprocess
 import tempfile
 from pathlib import Path
 
-from PIL import Image, ImageDraw
+from PIL import Image
 
 HERE = Path(__file__).resolve().parent
 RES = HERE.parents[1] / "app" / "src" / "main" / "res"
@@ -21,7 +20,7 @@ BROWSERS = [
 RATIO = 29.0 / 31.6                             # Apple's own measurements: a little wider than tall
 TOP, BOTTOM = "#66a2d9", "#2d66a9"
 WHEEL, LABEL, PLAY = "#f9fbfe", "#a2aab0", "#b3babe"
-SKY = ("#eaf6ff", "#a5d6fa")
+WIDE = 496                                       # of 512
 
 
 def player(x, y, w):
@@ -86,17 +85,6 @@ def svg(size, inner):
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {size} {size}">{inner}\n</svg>\n'
 
 
-def shadow(x, y, w):
-    h = w * RATIO
-    return (f'\n  <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="{w * .045:.3f}"/></filter>'
-            f'<rect x="{x + w * .03:.3f}" y="{y + w * .075:.3f}" width="{w * .94:.3f}" height="{h:.3f}" rx="{w * .02:.3f}" fill="#0b4a82" fill-opacity=".38" filter="url(#soft)"/>')
-
-
-def sky(size, radius=0):
-    return (f'<linearGradient id="sky" x2="0" y2="1"><stop stop-color="{SKY[0]}"/><stop offset="1" stop-color="{SKY[1]}"/></linearGradient>'
-            f'<rect width="{size}" height="{size}" rx="{radius}" fill="url(#sky)"/>')
-
-
 def render(text, size):
     browser = next(b for b in BROWSERS if Path(b).exists())
     with tempfile.TemporaryDirectory() as tmp:
@@ -112,41 +100,15 @@ def render(text, size):
 
 
 def main():
-    # the player on its own, filling the picture
-    alone = svg(512, player(512 / 2 - 440 / 2, 512 / 2 - 440 * RATIO / 2, 440))
-    (HERE / "player.svg").write_text(alone, encoding="utf-8", newline="\n")
-    render(alone, 1024).save(HERE / "player.png", optimize=True)
-
-    # the whole icon as one picture: web page, and Android before version 8
-    w = 380
-    whole = svg(512, sky(512, 116) + shadow(256 - w / 2, 256 - w * RATIO / 2, w) + player(256 - w / 2, 256 - w * RATIO / 2, w))
-    (HERE / "icon.svg").write_text(whole, encoding="utf-8", newline="\n")
-    big = render(whole, 1024)
+    # nothing behind the player: a launcher that wants a tile puts its own there
+    alone = svg(512, player(512 / 2 - WIDE / 2, 512 / 2 - WIDE * RATIO / 2 + .0055 * WIDE, WIDE))
+    (HERE / "icon.svg").write_text(alone, encoding="utf-8", newline="\n")
+    big = render(alone, 1024)
     big.resize((512, 512), Image.LANCZOS).save(HERE / "icon-512.png", optimize=True)
-
-    # Android 8 and newer cuts the shape itself: 108 units, of which a circle of 66 is always seen
-    w = 47
-    front = render(svg(108, shadow(54 - w / 2, 54 - w * RATIO / 2, w) + player(54 - w / 2, 54 - w * RATIO / 2, w)), 1296)
     for name, scale in (("mdpi", 1), ("hdpi", 1.5), ("xhdpi", 2), ("xxhdpi", 3), ("xxxhdpi", 4)):
         folder = RES / f"mipmap-{name}"
         folder.mkdir(exist_ok=True)
         big.resize((round(48 * scale),) * 2, Image.LANCZOS).save(folder / "ic_launcher.webp", lossless=True, method=6)
-        front.resize((round(108 * scale),) * 2, Image.LANCZOS).save(folder / "ic_launcher_front.webp", lossless=True, method=6)
-
-    # how launchers will cut it
-    sheet = Image.new("RGBA", (1000, 260), (28, 32, 40, 255))
-    back = render(svg(108, sky(108)), 648)
-    icon = Image.alpha_composite(back, front.resize((648, 648), Image.LANCZOS)).crop((108, 108, 540, 540))
-    for i, kind in enumerate(("circle", "squircle", "square")):
-        mask = Image.new("L", (432, 432), 0)
-        ImageDraw.Draw(mask).rounded_rectangle((0, 0, 431, 431), {"circle": 216, "squircle": 130, "square": 48}[kind], fill=255)
-        cut = Image.new("RGBA", icon.size)
-        cut.paste(icon, mask=mask)
-        sheet.alpha_composite(cut.resize((200, 200), Image.LANCZOS), (20 + i * 220, 30))
-    for i, size in enumerate((96, 48, 32)):
-        sheet.alpha_composite(big.resize((size, size), Image.LANCZOS), (700 + (0, 116, 184)[i], 82 + (96 - size) // 2))
-    sheet.save(Path(tempfile.gettempdir()) / "upod-icon-sheet.png")
-    print("sheet:", Path(tempfile.gettempdir()) / "upod-icon-sheet.png")
 
 
 if __name__ == "__main__":
