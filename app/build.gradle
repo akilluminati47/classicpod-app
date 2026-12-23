@@ -1,0 +1,71 @@
+plugins {
+    id 'com.android.application'
+}
+
+// The release key stays out of the repo. keystore.properties (ignored by git) says where it is.
+def keyFile = rootProject.file('keystore.properties')
+def keyProps = new Properties()
+if (keyFile.exists()) {
+    keyFile.withInputStream { keyProps.load(it) }
+}
+
+android {
+    namespace = 'com.akilluminati47.upod'
+    compileSdk = 36
+
+    defaultConfig {
+        applicationId = 'com.akilluminati47.upod'
+        minSdk = 23
+        targetSdk = 36
+        versionCode = 6
+        versionName = '1.4'
+    }
+
+    signingConfigs {
+        if (keyFile.exists()) {
+            release {
+                storeFile = file(keyProps['storeFile'])
+                storeType = 'PKCS12'
+                storePassword = keyProps['storePassword']
+                keyAlias = keyProps['keyAlias']
+                keyPassword = keyProps['storePassword']
+                enableV3Signing = true
+            }
+        }
+    }
+
+    buildTypes {
+        debug {
+            // Installs next to the release app instead of replacing it.
+            applicationIdSuffix = '.debug'
+        }
+        release {
+            // Leaves out library code and pictures the app never uses.
+            minifyEnabled = true
+            shrinkResources = true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            signingConfig = signingConfigs.findByName('release')
+        }
+    }
+
+    androidResources {
+        // The app is in English. Without this the APK carries the libraries' texts in about 80 languages.
+        localeFilters += ['en']
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+// Same versions as the original APK, read from its META-INF.
+dependencies {
+    implementation 'androidx.activity:activity:1.9.3'
+    implementation 'androidx.appcompat:appcompat:1.7.0'
+    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
+    implementation 'androidx.core:core-ktx:1.13.0'
+    implementation 'androidx.media:media:1.7.0'
+    implementation 'com.google.android.material:material:1.13.0'
+    implementation 'org.jetbrains.kotlin:kotlin-stdlib:2.1.0'
+}
